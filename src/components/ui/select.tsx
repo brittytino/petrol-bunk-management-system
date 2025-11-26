@@ -2,10 +2,17 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 
 export interface SelectProps
-  extends React.SelectHTMLAttributes<HTMLSelectElement> {}
+  extends React.SelectHTMLAttributes<HTMLSelectElement> {
+  onValueChange?: (value: string) => void;
+}
 
 const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
-  ({ className, children, ...props }, ref) => {
+  ({ className, children, onValueChange, ...props }, ref) => {
+    const handleChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
+      if (onValueChange) onValueChange(e.target.value);
+      if (props.onChange) props.onChange(e as any);
+    };
+
     return (
       <select
         className={cn(
@@ -13,6 +20,8 @@ const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
           className
         )}
         ref={ref}
+        onChange={handleChange}
+        value={props.value}
         {...props}
       >
         {children}
@@ -21,5 +30,15 @@ const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
   }
 );
 Select.displayName = "Select";
+
+export const SelectItem = ({ value, children }: { value: string; children?: React.ReactNode }) => {
+  return <option value={value}>{children}</option>;
+};
+
+export const SelectTrigger: React.FC = () => null;
+
+export const SelectValue: React.FC<{ placeholder?: string }> = () => null;
+
+export const SelectContent = ({ children }: { children?: React.ReactNode }) => <>{children}</>;
 
 export { Select };

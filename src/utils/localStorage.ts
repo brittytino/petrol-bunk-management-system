@@ -296,6 +296,7 @@ const INITIAL_REQUESTS: FuelRequest[] = [
     quantity: 20,
     urgencyLevel: 'medium',
     status: 'pending',
+    paymentMethod: 'UPI',
     price: 102.5 * 20,
     createdAt: Date.now() - 3600000,
     updatedAt: Date.now() - 3600000,

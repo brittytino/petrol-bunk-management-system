@@ -1,14 +1,15 @@
 // RequestFuelPage.tsx
-import React, { useState } from 'react';
+import { useState } from 'react';
+import type { FuelType, UrgencyLevel } from '@/types';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectItem, SelectTrigger, SelectContent, SelectValue } from '@/components/ui/select';
 
 export const RequestFuelPage = () => {
-  const [fuelType, setFuelType] = useState('Petrol');
+  const [fuelType, setFuelType] = useState<FuelType>('Petrol');
   const [quantity, setQuantity] = useState(20);
-  const [urgencyLevel, setUrgencyLevel] = useState('medium');
+  const [urgencyLevel, setUrgencyLevel] = useState<UrgencyLevel>('medium');
   const [notes, setNotes] = useState('');
 
   const handleSubmit = () => {
@@ -22,15 +23,10 @@ export const RequestFuelPage = () => {
       <form onSubmit={handleSubmit}>
         <div className="mb-4">
           <Label htmlFor="fuelType">Fuel Type</Label>
-          <Select value={fuelType} onValueChange={setFuelType}>
-            <SelectTrigger>
-              <SelectValue placeholder="Select fuel type" />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="Petrol">Petrol</SelectItem>
-              <SelectItem value="Diesel">Diesel</SelectItem>
-              <SelectItem value="CNG">CNG</SelectItem>
-            </SelectContent>
+          <Select value={fuelType} onValueChange={(v) => setFuelType(v as FuelType)}>
+            <option value="Petrol">Petrol</option>
+            <option value="Diesel">Diesel</option>
+            <option value="CNG">CNG</option>
           </Select>
         </div>
         <div className="mb-4">
@@ -45,15 +41,10 @@ export const RequestFuelPage = () => {
         </div>
         <div className="mb-4">
           <Label htmlFor="urgencyLevel">Urgency Level</Label>
-          <Select value={urgencyLevel} onValueChange={setUrgencyLevel}>
-            <SelectTrigger>
-              <SelectValue placeholder="Select urgency level" />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="low">Low - Within 24 hours</SelectItem>
-              <SelectItem value="medium">Medium - Within 12 hours</SelectItem>
-              <SelectItem value="high">High - Within 6 hours</SelectItem>
-            </SelectContent>
+          <Select value={urgencyLevel} onValueChange={(v) => setUrgencyLevel(v as UrgencyLevel)}>
+            <option value="low">Low - Within 24 hours</option>
+            <option value="medium">Medium - Within 12 hours</option>
+            <option value="high">High - Within 6 hours</option>
           </Select>
         </div>
         <div className="mb-4">

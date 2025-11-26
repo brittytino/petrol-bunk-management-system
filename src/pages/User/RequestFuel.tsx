@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -8,16 +8,16 @@ import { toast } from 'react-hot-toast';
 import { getStations, saveRequest } from '@/utils/localStorage';
 import { sendWhatsAppMessage } from '@/services/whatsapp';
 import { v4 as uuidv4 } from 'uuid';
-import { FuelType } from '@/types';
+import type { FuelType, PaymentMethod, UrgencyLevel, RequestStatus } from '@/types';
 import { MapPin, Clock, CreditCard, Car, Navigation } from 'lucide-react';
 
 export const RequestFuel = () => {
   const { user } = useAuth();
   const [selectedStation, setSelectedStation] = useState('');
-  const [fuelType, setFuelType] = useState('Petrol');
+  const [fuelType, setFuelType] = useState<FuelType>('Petrol');
   const [quantity, setQuantity] = useState('');
   const [selectedVehicle, setSelectedVehicle] = useState(user?.profile.vehicles[0]?.id || '');
-  const [paymentMethod, setPaymentMethod] = useState('UPI');
+  const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>('UPI');
   const [loading, setLoading] = useState(false);
   const [userLocation, setUserLocation] = useState({
     latitude: 0,
@@ -66,8 +66,8 @@ export const RequestFuel = () => {
         vehicleId: vehicle.id,
         fuelType,
         quantity: parseFloat(quantity),
-        urgencyLevel: 'medium',
-        status: 'pending',
+        urgencyLevel: 'medium' as UrgencyLevel,
+        status: 'pending' as RequestStatus,
         price: station.inventory[fuelType as FuelType].price * parseFloat(quantity),
         createdAt: Date.now(),
         updatedAt: Date.now(),
@@ -165,7 +165,7 @@ export const RequestFuel = () => {
                 <label className="text-sm font-medium">Fuel Type</label>
                 <Select
                   value={fuelType}
-                  onChange={(e) => setFuelType(e.target.value)}
+                  onChange={(e) => setFuelType(e.target.value as FuelType)}
                   required
                   className="w-full"
                 >
@@ -194,7 +194,7 @@ export const RequestFuel = () => {
                 </label>
                 <Select
                   value={paymentMethod}
-                  onChange={(e) => setPaymentMethod(e.target.value)}
+                  onChange={(e) => setPaymentMethod(e.target.value as PaymentMethod)}
                   required
                   className="w-full"
                 >

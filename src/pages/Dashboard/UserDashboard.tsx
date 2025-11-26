@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { useAuth } from '../../contexts/AuthContext';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -10,15 +10,15 @@ import { getStations, saveRequest, getRequests } from '../../utils/localStorage'
 import { sendWhatsAppMessage } from '../../services/whatsapp';
 import { format } from 'date-fns';
 import { v4 as uuidv4 } from 'uuid';
-import { FuelType } from '@/types';
+import type { FuelType, UrgencyLevel, RequestStatus, PaymentMethod } from '@/types';
 
 export const UserDashboard = () => {
   const { user } = useAuth();
   const [selectedStation, setSelectedStation] = useState('');
-  const [fuelType, setFuelType] = useState('Petrol');
+  const [fuelType, setFuelType] = useState<FuelType>('Petrol');
   const [quantity, setQuantity] = useState('');
   const [selectedVehicle, setSelectedVehicle] = useState(user?.profile.vehicles[0]?.id || '');
-  const [paymentMethod, setPaymentMethod] = useState('UPI');
+  const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>('UPI');
   const [loading, setLoading] = useState(false);
 
   const stations = getStations();
@@ -42,8 +42,8 @@ export const UserDashboard = () => {
         vehicleId: vehicle.id,
         fuelType,
         quantity: parseFloat(quantity),
-        urgencyLevel: 'medium',
-        status: 'pending',
+  urgencyLevel: 'medium' as UrgencyLevel,
+    status: 'pending' as RequestStatus,
         price: station.inventory[fuelType as FuelType].price * parseFloat(quantity),
         createdAt: Date.now(),
         updatedAt: Date.now(),
@@ -61,6 +61,7 @@ export const UserDashboard = () => {
         location: station.location.address,
         vehicle: `${vehicle.model} (${vehicle.registrationNumber})`,
         paymentMethod,
+        stationName: station.name,
       });
 
       toast.success('Fuel request submitted successfully!');
@@ -117,7 +118,7 @@ export const UserDashboard = () => {
                 <label className="text-sm font-medium">Fuel Type</label>
                 <Select
                   value={fuelType}
-                  onChange={(e) => setFuelType(e.target.value)}
+                  onChange={(e) => setFuelType(e.target.value as FuelType)}
                   required
                 >
                   <option value="Petrol">Petrol</option>
@@ -141,7 +142,7 @@ export const UserDashboard = () => {
                 <label className="text-sm font-medium">Payment Method</label>
                 <Select
                   value={paymentMethod}
-                  onChange={(e) => setPaymentMethod(e.target.value)}
+                  onChange={(e) => setPaymentMethod(e.target.value as PaymentMethod)}
                   required
                 >
                   <option value="UPI">UPI</option>

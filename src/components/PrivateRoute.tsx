@@ -1,11 +1,11 @@
-import React from 'react';
+import { ReactNode } from 'react';
 import { Navigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import { DashboardLayout } from './DashboardLayout';
 import { Role } from '../types';
 
 interface PrivateRouteProps {
-  children: React.ReactNode;
+  children: ReactNode;
   roles?: Role[];
 }
 

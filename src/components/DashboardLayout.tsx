@@ -1,4 +1,4 @@
-import React from 'react';
+import { ReactNode, useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import {
@@ -29,7 +29,7 @@ import {
 import { Avatar, AvatarFallback } from './ui/avatar';
 
 interface NavItemProps {
-  icon: React.ReactNode;
+  icon: ReactNode;
   label: string;
   onClick: () => void;
   active?: boolean;
@@ -52,7 +52,7 @@ export const DashboardLayout: React.FC<{ children: React.ReactNode }> = ({ child
   const location = useLocation();
   const notifications = user ? getNotifications(user.id) : [];
   const unreadCount = notifications.filter((n) => !n.read).length;
-  const [theme, setTheme] = React.useState<'light' | 'dark'>('light');
+  const [theme, setTheme] = useState<'light' | 'dark'>('light');
 
   const toggleTheme = () => {
     const newTheme = theme === 'light' ? 'dark' : 'light';
