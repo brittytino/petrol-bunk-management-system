@@ -66,7 +66,7 @@ A complete, production-ready fuel pre-ordering platform that allows travelers to
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/brittytino/On-road-Fuel.git
+   git clone https://github.com/brittytino/fuel-preordering-platform.git
    cd On-road-Fuel
    ```
 
