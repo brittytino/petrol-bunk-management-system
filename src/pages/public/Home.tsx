@@ -1,11 +1,11 @@
-import { Clock, MapPin, MessageCircle, Phone, Star } from 'lucide-react';
+import { Clock, FileText, MapPin, MessageCircle, Phone, QrCode, Star, Timer, Truck } from 'lucide-react';
 import type { Shop, User } from '@/lib/types';
 import { dateTime, whatsappLink } from '@/lib/format';
 import { Link } from 'react-router-dom';
 import { Car } from '@/art/Car';
-import { Badge, ButtonLink, buttonClass } from '@/ui';
+import { Badge, ButtonLink, Notice, buttonClass } from '@/ui';
 import { PriceBoard } from '@/ui/PriceBoard';
-import { Hero } from './Hero';
+import { Hero, introButtonClass, introTitleClass, pillClass, type HeroCard } from './Hero';
 
 const clock = (hhmm: string) => {
   const [h, m] = hhmm.split(':').map(Number);
@@ -15,6 +15,14 @@ export const mapLink = ({ bunk }: Shop) => {
   const place = bunk.latitude !== null && bunk.longitude !== null ? `${bunk.latitude},${bunk.longitude}` : [bunk.name, bunk.address, bunk.city, bunk.pincode].filter(Boolean).join(', ');
   return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(place)}`;
 };
+
+const cards: HeroCard[] = [
+  { icon: Timer, title: 'Order\nahead', body: 'Pick a time and a quantity from your phone. The bunk sets the fuel aside for you.' },
+  { icon: QrCode, title: 'Pay after\nfilling', body: 'Show your 4-digit code at the pump. Pay once the fuel is in, at the price on the board.' },
+  { icon: Truck, title: 'Khata for\nfleets', body: 'Regular customers can fill on credit up to an agreed limit, with a statement to check any time.' },
+  { icon: FileText, title: 'Every bill\nkept', body: 'Each fill has its own numbered bill. Find it, print it or save it whenever you need it.' },
+  { icon: Star, title: 'Tell us\nhow it went', body: 'Rate the visit once your tank is full. The bunk reads every one.' },
+];
 
 /** A made-up street plan. It sets the scene; the button opens the real map. */
 const StreetArt = () => (
@@ -42,7 +50,23 @@ export function Home({ shop, user }: { shop: Shop; user: User | null }) {
         </nav>
       </header>
       <main>
-        <Hero shop={shop} isStaff={isStaff} />
+        <Hero
+          name={bunk.name} fuels={fuels} cards={cards} letters="OUR SERVICES"
+          intro={(
+            <>
+              <h1 className={introTitleClass}>Order <br className="max-md:hidden" />ahead. <span className="block text-cobalt">Pull in, <br />fill, go.</span></h1>
+              <p className="mt-3 max-w-sm text-ink-2 md:mt-4 md:text-lg">Pick a time at {bunk.name}. Your fuel is kept ready, and you pay after filling.</p>
+              <div className="mt-4 flex flex-wrap gap-2 md:mt-6 md:gap-3">
+                {preorder.enabled && !isStaff && <ButtonLink to="/my/new" className={introButtonClass}>Pre-order fuel</ButtonLink>}
+                <a href="#prices" className={buttonClass('secondary', 'md', introButtonClass)}>Today's prices</a>
+              </div>
+              {!preorder.enabled && <div className="mt-4 max-w-sm"><Notice tone="info">Pre-orders are paused right now. The pumps are working as usual.</Notice></div>}
+            </>
+          )}
+          lead={<>Everything your<br />drive needs.<br /><span className="text-[#5c85ff]">Under one roof.</span></>}
+          paragraphs={['From the first litre in the morning to the last lorry at night, the forecourt is ready when you are.', 'One phone number, one pickup code and one clear price. No waiting in line to find out.']}
+          pill={<Link to={isStaff ? '/staff' : '/my/new'} className={pillClass}>{isStaff ? 'Staff area' : 'Pre-order fuel'}</Link>}
+        />
 
         <section id="prices" className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-20 md:px-8 md:py-28 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
           <div>

@@ -1,6 +1,8 @@
 # Dependencies and builds
 node_modules
 dist
+dist-landing
+.vercel
 *.local
 
 # Secrets and local configuration (copy .env.example instead)

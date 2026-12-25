@@ -5,6 +5,9 @@ backend/node_modules
 backend/test
 data
 dist
+dist-landing
+landing
+vercel.json
 docs
 .env
 .env.*

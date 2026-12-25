@@ -4,6 +4,7 @@
 
 - New design for every screen, with original illustrations
 - Scroll-driven landing page with live prices
+- Separate static page about the project, ready for Vercel or any static host
 - MIT licence file and contributor guides
 
 ## 2.0.0

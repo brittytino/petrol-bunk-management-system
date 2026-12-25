@@ -12,6 +12,8 @@
     "setup": "npm ci && npm --prefix backend ci && npm run build",
     "dev": "concurrently -k -n api,web -c blue,green \"npm --prefix backend run dev\" \"vite\"",
     "build": "tsc --noEmit && vite build",
+    "dev:landing": "vite --config landing/vite.config.ts",
+    "build:landing": "tsc --noEmit && vite build --config landing/vite.config.ts",
     "start": "npm --prefix backend start",
     "test": "npm --prefix backend test",
     "lint": "eslint .",

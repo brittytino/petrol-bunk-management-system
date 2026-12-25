@@ -158,6 +158,12 @@ With `NOTIFY_WEBHOOK_SECRET` set, `X-Signature` carries the hex HMAC-SHA256 of t
 - Meter readings are typed in. It does not connect to dispensers or tank gauges.
 - Profit is an estimate from your commission and margins. It is not a set of accounts.
 
+## The project's public page
+
+`landing/` is a separate static page that introduces this software. It has no server and holds no bunk data. `vercel.json` is set up for it: import the repository in Vercel and deploy without changing any setting. Any static host works too, with `npm run build:landing` and the `dist-landing` folder.
+
+The app itself does not run on Vercel. It needs a disk and an always-on server, so run it with Docker as described above.
+
 ## For developers
 
 ```bash
