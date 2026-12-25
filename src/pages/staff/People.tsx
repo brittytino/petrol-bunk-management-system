@@ -66,7 +66,7 @@ export function People({ user }: { user: User }) {
       <Load query={query}>{(rows) => <Card flush>{rows.length ? (
         <table className="table"><thead><tr><th>Name</th><th>Mobile</th><th>{type === 'staff' ? 'Role' : 'Orders'}</th><th>{type === 'staff' ? 'Last sign-in' : 'Khata'}</th><th /></tr></thead>
           <tbody>{rows.map((p) => <tr key={p.id}><td className="font-medium">{p.name} {!p.active && <Badge tone="bad">Disabled</Badge>}</td><td className="num whitespace-nowrap">{phone(p.phone)}</td><td>{p.role === 'customer' ? `${p.completedOrders} filled${p.missedOrders ? `, ${p.missedOrders} missed` : ''}` : <span className="capitalize">{p.role}</span>}</td><td className="whitespace-nowrap">{type === 'staff' ? (p.lastLoginAt ? dateTime(p.lastLoginAt) : 'Never') : p.creditAccountName ?? '–'}</td><td className="r">{canEdit(p) && <Button size="sm" variant="ghost" onClick={() => setEditing(p)}>Edit</Button>}</td></tr>)}</tbody></table>
-      ) : <Empty title={type === 'staff' ? 'No staff match' : 'No customers yet'}>{type === 'customer' && 'Customers create their own accounts from the public page.'}</Empty>}</Card>}</Load>
+      ) : <Empty art="people" title={type === 'staff' ? 'No staff match' : 'No customers yet'}>{type === 'customer' && 'Customers create their own accounts from the public page.'}</Empty>}</Card>}</Load>
       {adding && <Dialog title="Add staff" onClose={() => setAdding(false)}><AddStaff user={user} onDone={showPassword} /></Dialog>}
       {editing && <Dialog title={editing.name} onClose={() => setEditing(null)}><EditPerson person={editing} user={user} onClose={() => setEditing(null)} onPassword={showPassword} /></Dialog>}
       {password && <PasswordNote {...password} onClose={() => setPassword(null)} />}

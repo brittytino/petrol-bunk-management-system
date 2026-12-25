@@ -1,0 +1,12 @@
+name: Something is wrong
+description: Report a bug
+labels: [bug]
+body:
+  - type: textarea
+    attributes: { label: What happened, description: Include what you expected instead. Remove customer names and numbers from screenshots. }
+    validations: { required: true }
+  - type: textarea
+    attributes: { label: Steps to see it }
+    validations: { required: true }
+  - type: input
+    attributes: { label: Setup, placeholder: "Docker or Node.js, phone or computer, browser" }

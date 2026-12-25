@@ -55,9 +55,9 @@ function NavGroups({ user, waiting, onNavigate }: { user: User; waiting: number;
     if (!items.length) return null;
     return (
       <div key={g.label} className="mb-4">
-        <p className="mb-1 px-3 text-sm text-current/65">{g.label}</p>
+        <p className="mb-1 px-3 font-mono text-xs text-current/65">{g.label}</p>
         {items.map(({ to, label, icon: Icon }) => (
-          <NavLink key={to} to={to} onClick={onNavigate} className={({ isActive }) => cx('flex h-10 items-center gap-3 rounded-lg px-3 font-medium', isActive ? 'bg-petrol text-white' : 'hover:bg-current/10')}>
+          <NavLink key={to} to={to} onClick={onNavigate} className={({ isActive }) => cx('flex h-10 items-center gap-3 rounded-full px-3.5 font-medium', isActive ? 'bg-cobalt text-white' : 'hover:bg-current/10')}>
             <Icon className="size-5" aria-hidden /><span className="flex-1">{label}</span>
             {to === '/staff/queue' && waiting > 0 && <span className="grid h-6 min-w-6 place-items-center rounded-full bg-signal px-1.5 text-sm font-bold text-ink">{waiting}</span>}
           </NavLink>
@@ -89,7 +89,7 @@ export default function StaffApp({ shop, user }: { shop: Shop; user: User }) {
         </div>
       </aside>
 
-      <header className="no-print flex items-center gap-2 bg-ink px-4 py-1.5 text-white lg:hidden">
+      <header className="no-print sticky top-0 z-20 flex items-center gap-2 bg-ink px-4 py-1.5 text-white lg:hidden">
         <Link to={start} className="flex min-w-0 flex-1 items-center gap-2 font-semibold"><img src="/icon.svg" alt="" className="size-8" /><span className="truncate">{shop.bunk.name}</span></Link>
         <NotificationBell className="hover:bg-white/10" />
       </header>
@@ -126,7 +126,7 @@ export default function StaffApp({ shop, user }: { shop: Shop; user: User }) {
 
       <nav className="no-print fixed inset-x-0 bottom-0 z-10 grid grid-cols-4 border-t border-line bg-white pb-[env(safe-area-inset-bottom)] lg:hidden">
         {tabs.map(({ to, label, icon: Icon }) => (
-          <NavLink key={to} to={to} className={({ isActive }) => cx('relative flex h-16 flex-col items-center justify-center gap-0.5 text-sm font-medium -outline-offset-3', isActive ? 'text-petrol' : 'text-ink-2')}>
+          <NavLink key={to} to={to} className={({ isActive }) => cx('relative flex h-16 flex-col items-center justify-center gap-0.5 text-sm font-medium -outline-offset-3', isActive ? 'text-cobalt' : 'text-ink-2')}>
             <Icon className="size-6" aria-hidden />{label}
             {to === '/staff/queue' && waiting > 0 && <span className="absolute top-1.5 left-1/2 ml-2 grid h-5 min-w-5 place-items-center rounded-full bg-signal px-1 text-xs font-bold text-ink">{waiting}</span>}
           </NavLink>

@@ -8,6 +8,7 @@ import { Link, type LinkProps } from 'react-router-dom';
 import type { ApiError } from '@/lib/api';
 import type { OrderStatus } from '@/lib/types';
 import { statusLabel } from '@/lib/format';
+import { Spot, type SpotName } from '@/art/Spot';
 
 export { clsx as cx };
 
@@ -16,15 +17,15 @@ export { clsx as cx };
 type Variant = 'primary' | 'secondary' | 'danger' | 'ghost' | 'signal';
 type Size = 'sm' | 'md' | 'lg';
 const variants: Record<Variant, string> = {
-  primary: 'bg-petrol text-white hover:bg-petrol-dark',
+  primary: 'bg-cobalt text-white hover:bg-cobalt-dark',
   secondary: 'border border-ink-3/60 bg-white text-ink hover:bg-ground',
-  danger: 'bg-bad text-white hover:bg-[#8f1d17]',
-  ghost: 'text-petrol hover:bg-petrol-soft',
-  signal: 'bg-signal text-ink hover:bg-[#e0a200]',
+  danger: 'bg-bad text-white hover:bg-[#96190f]',
+  ghost: 'text-cobalt hover:bg-cobalt-soft',
+  signal: 'bg-signal text-ink hover:bg-[#e6a600]',
 };
-const sizes: Record<Size, string> = { sm: 'h-9 px-3 text-[0.9375rem]', md: 'h-11 px-4', lg: 'h-13 px-6 text-lg' };
+const sizes: Record<Size, string> = { sm: 'h-9 px-3.5 text-[0.9375rem]', md: 'h-11 px-5', lg: 'h-13 px-7 text-lg' };
 export const buttonClass = (variant: Variant = 'primary', size: Size = 'md', extra = '') =>
-  clsx('inline-flex shrink-0 items-center justify-center gap-2 rounded-lg font-semibold whitespace-nowrap transition-colors disabled:cursor-not-allowed disabled:opacity-50', variants[variant], sizes[size], extra);
+  clsx('inline-flex shrink-0 items-center justify-center gap-2 rounded-full font-semibold whitespace-nowrap transition-[background-color,border-color,transform] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50', variants[variant], sizes[size], extra);
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> { variant?: Variant; size?: Size; busy?: boolean }
 export function Button({ variant, size, busy, className, children, disabled, type = 'button', ...rest }: ButtonProps) {
@@ -118,7 +119,7 @@ export const QtyInput = ({ suffix = 'L', ...props }: NumberProps) => <NumberInpu
 export function Checkbox({ label, hint, ...rest }: { label: ReactNode; hint?: string } & InputHTMLAttributes<HTMLInputElement>) {
   return (
     <label className="flex items-start gap-3 py-1">
-      <input type="checkbox" className="mt-0.5 size-5 shrink-0 accent-petrol" {...rest} />
+      <input type="checkbox" className="mt-0.5 size-5 shrink-0 accent-cobalt" {...rest} />
       <span>{label}{hint && <span className="block text-sm text-ink-2">{hint}</span>}</span>
     </label>
   );
@@ -138,9 +139,9 @@ export function Choices<T extends string | number>({ legend, value, onChange, op
           <label
             key={o.value}
             className={clsx(
-              'relative flex min-h-11 flex-col justify-center overflow-hidden rounded-lg border px-3 py-1.5 has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-petrol',
+              'relative flex min-h-11 flex-col justify-center overflow-hidden rounded-xl border px-3.5 py-1.5 has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-cobalt',
               o.color && 'pl-5',
-              o.disabled ? 'cursor-not-allowed! border-line bg-ground text-ink-3' : value === o.value ? 'border-petrol bg-petrol-soft ring-1 ring-petrol' : 'border-ink-3/60 bg-white hover:bg-ground',
+              o.disabled ? 'cursor-not-allowed! border-line bg-ground text-ink-3' : value === o.value ? 'border-cobalt bg-cobalt-soft ring-1 ring-cobalt' : 'border-ink-3/60 bg-white hover:bg-ground',
             )}
           >
             <input type="radio" name={name} className="sr-only" checked={value === o.value} disabled={o.disabled} onChange={() => onChange(o.value)} />
@@ -163,11 +164,11 @@ export const Form = ({ onSubmit, children, className }: { onSubmit: () => void; 
 export function PageHeader({ title, back, children, note }: { title: ReactNode; back?: { to: string; label: string }; children?: ReactNode; note?: ReactNode }) {
   return (
     <header className="mb-5">
-      {back && <Link to={back.to} className="no-print -ml-1 mb-1 inline-flex min-h-8 items-center gap-0.5 text-[0.9375rem] font-medium text-petrol hover:underline"><ChevronLeft className="size-5" aria-hidden />{back.label}</Link>}
+      {back && <Link to={back.to} className="no-print -ml-1 mb-1 inline-flex min-h-8 items-center gap-0.5 text-[0.9375rem] font-medium text-cobalt hover:underline"><ChevronLeft className="size-5" aria-hidden />{back.label}</Link>}
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
         <div>
-          <h1 className="text-2xl leading-tight font-bold sm:text-[1.75rem]">{title}</h1>
-          {note && <p className="text-ink-2">{note}</p>}
+          <h1 className="display text-[1.75rem] sm:text-4xl">{title}</h1>
+          {note && <p className="mt-1 max-w-2xl text-ink-2">{note}</p>}
         </div>
         {children && <div className="no-print flex flex-wrap gap-2">{children}</div>}
       </div>
@@ -193,7 +194,7 @@ export function Tabs<T extends string>({ value, onChange, tabs }: { value: T; on
       {tabs.map((t) => (
         <button
           key={t.value} type="button" role="tab" aria-selected={value === t.value} onClick={() => onChange(t.value)}
-          className={clsx('h-11 shrink-0 border-b-3 px-3 font-medium -outline-offset-3', value === t.value ? 'border-petrol text-ink' : 'border-transparent text-ink-2 hover:text-ink')}
+          className={clsx('h-11 shrink-0 border-b-3 px-3 font-medium -outline-offset-3', value === t.value ? 'border-cobalt text-ink' : 'border-transparent text-ink-2 hover:text-ink')}
         >
           {t.label}
         </button>
@@ -216,34 +217,35 @@ export function Stat({ label, value, detail, to }: { label: string; value: React
   const body = (
     <>
       <p className="text-[0.9375rem] text-ink-2">{label}</p>
-      <p className="mt-0.5 text-2xl leading-tight font-semibold">{value}</p>
-      {detail && <p className="mt-0.5 text-sm text-ink-2">{detail}</p>}
+      <p className="display mt-1.5 text-[1.75rem] sm:text-3xl">{value}</p>
+      {detail && <p className="mt-1.5 text-sm text-ink-2">{detail}</p>}
     </>
   );
-  return to ? <Link to={to} className="card block p-4 hover:border-petrol">{body}</Link> : <div className="card p-4">{body}</div>;
+  return to ? <Link to={to} className="card block p-4 hover:border-cobalt">{body}</Link> : <div className="card p-4">{body}</div>;
 }
 
 const tones = {
   neutral: 'bg-ground text-ink-2 ring-line', good: 'bg-good-soft text-good ring-good/25', warn: 'bg-warn-soft text-warn ring-warn/25',
-  bad: 'bg-bad-soft text-bad ring-bad/25', info: 'bg-petrol-soft text-petrol-dark ring-petrol/25', signal: 'bg-signal text-ink ring-signal',
+  bad: 'bg-bad-soft text-bad ring-bad/25', info: 'bg-cobalt-soft text-cobalt-dark ring-cobalt/25', signal: 'bg-signal text-ink ring-signal',
 };
 export type Tone = keyof typeof tones;
 export const Badge = ({ tone = 'neutral', children }: { tone?: Tone; children: ReactNode }) => (
-  <span className={clsx('inline-flex items-center rounded-md px-2 py-0.5 text-sm font-medium whitespace-nowrap ring-1 ring-inset', tones[tone])}>{children}</span>
+  <span className={clsx('inline-flex items-center rounded-full px-2.5 py-0.5 text-sm font-medium whitespace-nowrap ring-1 ring-inset', tones[tone])}>{children}</span>
 );
 const statusTone: Record<OrderStatus, Tone> = { pending: 'warn', accepted: 'info', arrived: 'signal', completed: 'good', rejected: 'bad', cancelled: 'neutral', expired: 'neutral' };
 export const StatusBadge = ({ status }: { status: OrderStatus }) => <Badge tone={statusTone[status]}>{statusLabel[status]}</Badge>;
 
 export const Notice = ({ tone = 'warn', children, action }: { tone?: 'warn' | 'bad' | 'info' | 'good'; children: ReactNode; action?: ReactNode }) => (
-  <div className={clsx('flex flex-wrap items-center gap-x-3 gap-y-2 rounded-lg px-3 py-2.5 ring-1 ring-inset', tones[tone])} role={tone === 'bad' ? 'alert' : undefined}>
+  <div className={clsx('flex flex-wrap items-center gap-x-3 gap-y-2 rounded-xl px-3.5 py-2.5 ring-1 ring-inset', tones[tone])} role={tone === 'bad' ? 'alert' : undefined}>
     {(tone === 'warn' || tone === 'bad') && <AlertTriangle className="size-5 shrink-0" aria-hidden />}
     <div className="min-w-0 flex-1 basis-52 text-ink">{children}</div>
     {action}
   </div>
 );
 
-export const Empty = ({ title, children }: { title: string; children?: ReactNode }) => (
-  <div className="px-4 py-10 text-center">
+export const Empty = ({ title, children, art = 'road' }: { title: string; children?: ReactNode; art?: SpotName }) => (
+  <div className="px-4 py-8 text-center">
+    <Spot name={art} className="mx-auto mb-3 h-28 w-auto" />
     <p className="font-semibold">{title}</p>
     {children && <div className="mx-auto mt-1 max-w-sm text-ink-2">{children}</div>}
   </div>
@@ -274,7 +276,7 @@ export function Dialog({ title, onClose, children, wide }: { title: string; onCl
   return (
     <dialog
       ref={ref} aria-labelledby={titleId} onCancel={(e) => { e.preventDefault(); onClose(); }}
-      className={clsx('mx-auto mt-auto mb-0 max-h-[92dvh] w-full overflow-y-auto rounded-t-2xl bg-white p-0 text-ink sm:my-auto sm:rounded-2xl', wide ? 'max-w-2xl' : 'max-w-lg')}
+      className={clsx('mx-auto mt-auto mb-0 max-h-[92dvh] w-full overflow-y-auto rounded-t-3xl bg-white p-0 text-ink sm:my-auto sm:rounded-3xl', wide ? 'max-w-2xl' : 'max-w-lg')}
     >
       <div className="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-line bg-white py-2 pr-2 pl-5">
         <h2 id={titleId} className="text-xl font-semibold">{title}</h2>

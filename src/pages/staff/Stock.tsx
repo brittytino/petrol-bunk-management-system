@@ -81,11 +81,11 @@ export function Stock() {
       {tab === 'deliveries' && <Load query={deliveries}>{(rows) => <Card flush>{rows.length ? (
         <table className="table"><thead><tr><th>Date</th><th>Tank</th><th className="r">Received</th><th className="r">Against invoice</th><th>Invoice</th><th>Tanker</th><th className="r">Amount</th></tr></thead>
           <tbody>{rows.map((d) => <tr key={d.id}><td className="whitespace-nowrap">{day(d.businessDate)}</td><td>{d.tankName}</td><td className="r">{qty(d.qty, d.unit)}</td><td className="r">{d.invoiceQty === null ? '–' : d.invoiceQty === d.qty ? 'Same' : `${qty(Math.abs(d.qty - d.invoiceQty), d.unit)} ${d.qty < d.invoiceQty ? 'less' : 'more'}`}</td><td>{d.invoiceNo ?? '–'}{d.supplier && <span className="block text-sm text-ink-2">{d.supplier}</span>}</td><td className="whitespace-nowrap">{d.tankerNo ?? '–'}</td><td className="r">{money(d.amount)}</td></tr>)}</tbody></table>
-      ) : <Empty title="No deliveries yet">Record each tanker as it unloads.</Empty>}</Card>}</Load>}
+      ) : <Empty art="tank" title="No deliveries yet">Record each tanker as it unloads.</Empty>}</Card>}</Load>}
       {tab === 'dips' && <Load query={dips}>{(rows) => <Card flush>{rows.length ? (
         <table className="table"><thead><tr><th>Taken</th><th>Tank</th><th className="r">Book</th><th className="r">Dip</th><th className="r">Variation</th><th>Water</th><th>Book corrected</th></tr></thead>
           <tbody>{rows.map((d) => <tr key={d.id}><td>{dateTime(d.createdAt)}<span className="block text-sm text-ink-2">{d.userName}</span></td><td>{d.tankName}{d.note && <span className="block text-sm text-ink-2">{d.note}</span>}</td><td className="r">{qty(d.book, d.unit)}</td><td className="r">{qty(d.measured, d.unit)}</td><td className="r">{d.variance > 0 && '+'}{qty(d.variance, d.unit)}</td><td>{d.waterMm === null ? '–' : `${d.waterMm} mm`}</td><td>{d.adjusted ? 'Yes' : 'No'}</td></tr>)}</tbody></table>
-      ) : <Empty title="No dips yet">Dip each tank between shifts to catch losses early.</Empty>}</Card>}</Load>}
+      ) : <Empty art="tank" title="No dips yet">Dip each tank between shifts to catch losses early.</Empty>}</Card>}</Load>}
       {dialog === 'delivery' && <Dialog title="Record a delivery" wide onClose={close}><DeliveryForm tanks={active} onDone={close} /></Dialog>}
       {dialog === 'dip' && <Dialog title="Record a dip" onClose={close}><DipForm tanks={active} onDone={close} /></Dialog>}
     </>

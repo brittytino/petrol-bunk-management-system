@@ -38,10 +38,10 @@ export function OrderList() {
     <>
       <PageHeader title="Your orders"><ButtonLink to="/my/new">Pre-order fuel</ButtonLink></PageHeader>
       <Load query={{ data: orders, error: query.error as never, refetch: query.refetch }}>
-        {() => (orders!.length === 0 ? <div className="card"><Empty title="No orders yet">Your pre-orders and their pickup codes will show here.</Empty></div> : (
+        {() => (orders!.length === 0 ? <div className="card"><Empty art="car" title="No orders yet">Your pre-orders and their pickup codes will show here.</Empty></div> : (
           <div className="space-y-6">
             {active.map((o) => (
-              <Link key={o.id} to={`/my/orders/${o.id}`} className="board block p-5 hover:bg-[#1c2d2a]">
+              <Link key={o.id} to={`/my/orders/${o.id}`} className="board block p-5 hover:bg-[#1d1d1d]">
                 <div className="flex items-start justify-between gap-4">
                   <div><p className="text-white/75">{relativeDay(dayKey(o.slotStart))}, {timeRange(o.slotStart, o.slotEnd)}</p><p className="mt-1 text-xl font-semibold">{qty(o.qty, o.unit)} {o.fuelName}</p><p className="text-white/75">{reg(o.vehicleReg)}</p></div>
                   <div className="text-right">{o.status === 'pending' ? <StatusBadge status={o.status} /> : <><p className="text-sm text-white/75">Pickup code</p><p className="board-digits text-4xl leading-none">{o.pickupCode}</p></>}</div>
@@ -65,7 +65,7 @@ function Progress({ order }: { order: Order }) {
     <ol className="space-y-3">
       {steps.map((s) => (
         <li key={s.label} className={cx('flex items-center gap-3', !s.at && 'text-ink-3')}>
-          <span className={cx('grid size-6 shrink-0 place-items-center rounded-full', s.at ? 'bg-petrol text-white' : 'border-2 border-line')} aria-hidden>{s.at && <Check className="size-4" />}</span>
+          <span className={cx('grid size-6 shrink-0 place-items-center rounded-full', s.at ? 'bg-cobalt text-white' : 'border-2 border-line')} aria-hidden>{s.at && <Check className="size-4" />}</span>
           <span className="flex-1">{s.label}</span>{s.at && <span className="text-sm text-ink-2">{dateTime(s.at)}</span>}
         </li>
       ))}
@@ -82,7 +82,7 @@ function Rate({ order }: { order: Order }) {
       <Form onSubmit={() => send.mutate()}>
         <fieldset><legend className="sr-only">Rating</legend><div className="flex gap-1">
           {[1, 2, 3, 4, 5].map((n) => (
-            <label key={n} className="rounded-lg p-1.5 has-focus-visible:outline-3 has-focus-visible:outline-petrol"><input type="radio" name="rating" className="sr-only" required checked={rating === n} onChange={() => setRating(n)} /><span className="sr-only">{n} out of 5</span><Star className={cx('size-8', n <= rating ? 'fill-signal text-signal' : 'text-ink-3')} aria-hidden /></label>
+            <label key={n} className="rounded-lg p-1.5 has-focus-visible:outline-3 has-focus-visible:outline-cobalt"><input type="radio" name="rating" className="sr-only" required checked={rating === n} onChange={() => setRating(n)} /><span className="sr-only">{n} out of 5</span><Star className={cx('size-8', n <= rating ? 'fill-signal text-signal' : 'text-ink-3')} aria-hidden /></label>
           ))}
         </div></fieldset>
         <Field label="Anything to add?" optional hint="Shown on our page with your first name"><Textarea maxLength={500} value={review} onChange={(e) => setReview(e.target.value)} /></Field>
@@ -106,7 +106,7 @@ export function OrderDetail({ shop }: { shop: Shop }) {
           <div className="space-y-4">
             <PageHeader back={{ to: '/my', label: 'Your orders' }} title={`${qty(o.filledQty ?? o.qty, o.unit)} ${o.fuelName}`} note={`Order #${o.id}`}><StatusBadge status={o.status} /></PageHeader>
             {isActive(o) && (
-              <div className="board p-5 text-center">
+              <div className="board relative overflow-hidden p-6 text-center">
                 {o.status === 'pending' ? <><p className="text-xl font-semibold">Waiting for the bunk to confirm</p><p className="mt-1 text-white/75">This page updates by itself. Your pickup code appears once they confirm.</p></> : (
                   <>
                     <p className="text-white/75">Show this code at the pump</p>

@@ -30,7 +30,7 @@ export function NotificationBell({ className }: { className?: string }) {
                 return <li key={n.id} className="py-3">{n.link ? <Link to={n.link} onClick={close} className="block hover:underline">{body}</Link> : body}</li>;
               })}
             </ul>
-          ) : <Empty title="Nothing yet">Order updates will show here.</Empty>}
+          ) : <Empty art="bell" title="Nothing yet">Order updates will show here.</Empty>}
         </Dialog>
       )}
     </>
@@ -47,10 +47,10 @@ const nav = [
 export function CustomerApp({ shop, user }: { shop: Shop; user: User }) {
   return (
     <div className="min-h-dvh pb-24 sm:pb-10">
-      <header className="no-print bg-ink text-white">
+      <header className="no-print sticky top-0 z-20 bg-ink text-white">
         <div className="mx-auto flex max-w-3xl items-center gap-2 px-4 py-2">
           <Link to="/" className="flex min-w-0 flex-1 items-center gap-2 font-semibold"><img src="/icon.svg" alt="" className="size-9" /><span className="truncate">{shop.bunk.name}</span></Link>
-          <nav className="hidden sm:flex">{nav.map((n) => <NavLink key={n.to} to={n.to} end={n.end} className={({ isActive }) => cx('rounded-lg px-3 py-2 font-medium', isActive ? 'bg-white/15' : 'text-white/80 hover:text-white')}>{n.label}</NavLink>)}</nav>
+          <nav className="hidden sm:flex">{nav.map((n) => <NavLink key={n.to} to={n.to} end={n.end} className={({ isActive }) => cx('rounded-full px-4 py-2 font-medium', isActive ? 'bg-cobalt' : 'text-white/80 hover:text-white')}>{n.label}</NavLink>)}</nav>
           <NotificationBell className="hover:bg-white/10" />
         </div>
       </header>
@@ -67,7 +67,7 @@ export function CustomerApp({ shop, user }: { shop: Shop; user: User }) {
       </main>
       <nav className="no-print fixed inset-x-0 bottom-0 z-10 grid grid-cols-4 border-t border-line bg-white pb-[env(safe-area-inset-bottom)] sm:hidden">
         {nav.map(({ to, label, icon: Icon, end }) => (
-          <NavLink key={to} to={to} end={end} className={({ isActive }) => cx('flex h-16 flex-col items-center justify-center gap-0.5 text-sm font-medium -outline-offset-3', isActive ? 'text-petrol' : 'text-ink-2')}><Icon className="size-6" aria-hidden />{label}</NavLink>
+          <NavLink key={to} to={to} end={end} className={({ isActive }) => cx('flex h-16 flex-col items-center justify-center gap-0.5 text-sm font-medium -outline-offset-3', isActive ? 'text-cobalt' : 'text-ink-2')}><Icon className="size-6" aria-hidden />{label}</NavLink>
         ))}
       </nav>
     </div>

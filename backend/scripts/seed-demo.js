@@ -86,7 +86,7 @@ const fleets = [
 ];
 
 const fuels = Object.fromEntries(all('SELECT * FROM fuels').map((f) => [f.name, f]));
-const customers = [['Arun', 'TN37DK2301', 'car', 'Petrol'], ['Fathima', 'TN38AZ8842', 'scooter', 'Petrol'], ['Joseph', 'TN66M1207', 'car', 'Diesel'], ['Priya', 'TN37EF5519', 'car', 'Premium petrol']].map(([name, regNo, type, fuel]) => {
+const customers = [['Arun', 'TN37DK2301', 'car', 'Petrol'], ['Fathima', 'TN38AZ8842', 'bike', 'Petrol'], ['Joseph', 'TN66M1207', 'car', 'Diesel'], ['Priya', 'TN37EF5519', 'car', 'Premium petrol']].map(([name, regNo, type, fuel]) => {
   const user = addUser('customer', name, name === 'Joseph' ? fleets[0].id : null);
   const vehicleId = Number(run('INSERT INTO vehicles (user_id, reg_no, type, fuel_id, created_at) VALUES (?,?,?,?,?)', user.id, regNo, type, fuels[fuel].id, now()).lastInsertRowid);
   return { user, vehicleId, fuel: fuels[fuel] };

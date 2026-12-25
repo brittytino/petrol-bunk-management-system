@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Plus } from 'lucide-react';
 import { api, useAction, useApi } from '@/lib/api';
 import { qty, reg } from '@/lib/format';
+import { VehicleArt } from '@/art/Spot';
 import type { Shop, Vehicle } from '@/lib/types';
 import { Button, Confirm, Dialog, Empty, Field, Form, Input, Load, PageHeader, QtyInput, Select } from '@/ui';
 
@@ -33,13 +34,14 @@ export function Vehicles({ shop }: { shop: Shop }) {
     <>
       <PageHeader title="Your vehicles"><Button onClick={() => setEditing('new')}><Plus className="size-5" aria-hidden />Add vehicle</Button></PageHeader>
       <Load query={query}>
-        {(vehicles) => (vehicles.length === 0 ? <div className="card"><Empty title="No vehicles yet">Add the vehicle you fill most often. It speeds up every pre-order.</Empty></div> : (
+        {(vehicles) => (vehicles.length === 0 ? <div className="card"><Empty art="car" title="No vehicles yet">Add the vehicle you fill most often. It speeds up every pre-order.</Empty></div> : (
           <ul className="card divide-y divide-line">
             {vehicles.map((v) => {
               const fuel = shop.fuels.find((f) => f.id === v.fuelId);
               return (
                 <li key={v.id} className="flex flex-wrap items-center gap-x-4 gap-y-2 p-4">
-                  <div className="min-w-0 flex-1 basis-48">
+                  <VehicleArt type={v.type} className="h-12 w-20 shrink-0" />
+                  <div className="min-w-0 flex-1 basis-32">
                     <p className="num text-lg font-semibold">{reg(v.regNo)}</p>
                     <p className="text-ink-2">{[v.label || types[v.type as keyof typeof types], fuel?.name, v.tankCapacity && `${qty(v.tankCapacity, fuel?.unit)} tank`].filter(Boolean).join(', ')}</p>
                   </div>

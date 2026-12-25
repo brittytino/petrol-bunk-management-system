@@ -57,7 +57,7 @@ export function Products() {
       <Load query={query}>{(rows) => <Card flush>{rows.length ? (
         <table className="table"><thead><tr><th>Product</th><th className="r">Price</th><th className="r">GST</th><th className="r">Stock</th><th /></tr></thead>
           <tbody>{rows.map((p) => <tr key={p.id} className={p.active ? '' : 'text-ink-3'}><td className="min-w-40 font-medium">{p.name} {!p.active && <Badge>Not on sale</Badge>}</td><td className="r">{money(p.price)}</td><td className="r">{p.gstRate}%</td><td className="r">{p.stock} {p.unit}{p.active && p.stock <= p.lowLevel && <span className="ml-2"><Badge tone="warn">Low</Badge></span>}</td><td className="r"><Button variant="ghost" size="sm" onClick={() => setStocking(p)}>Stock</Button><Button variant="ghost" size="sm" onClick={() => setEditing(p)}>Edit</Button></td></tr>)}</tbody></table>
-      ) : <Empty title="No products yet">Add what you sell besides fuel. It then shows on the billing screen.</Empty>}</Card>}</Load>
+      ) : <Empty art="bottle" title="No products yet">Add what you sell besides fuel. It then shows on the billing screen.</Empty>}</Card>}</Load>
       {editing && <Dialog title={editing === 'new' ? 'Add a product' : 'Edit product'} onClose={() => setEditing(null)}><ProductForm product={editing === 'new' ? undefined : editing} onDone={() => setEditing(null)} /></Dialog>}
       {stocking && <Dialog title={stocking.name} onClose={() => setStocking(null)}><StockForm product={stocking} onDone={() => setStocking(null)} /></Dialog>}
     </>

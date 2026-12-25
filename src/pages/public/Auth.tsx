@@ -2,13 +2,14 @@ import { useState, type ReactNode } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { api, useAction } from '@/lib/api';
 import type { Shop } from '@/lib/types';
+import { SplitScreen } from '@/art/SplitScreen';
 import { Button, Field, Form, Input, Notice } from '@/ui';
 
 const Shell = ({ title, children }: { title: string; children: ReactNode }) => (
-  <main className="mx-auto max-w-md px-4 py-10 sm:py-20">
-    <Link to="/" className="mb-6 flex items-center gap-2.5 font-semibold"><img src="/icon.svg" alt="" className="size-9" />Back to prices</Link>
-    <div className="card p-5 sm:p-7"><h1 className="mb-5 text-2xl font-bold">{title}</h1>{children}</div>
-  </main>
+  <SplitScreen>
+    <Link to="/" className="mb-10 inline-flex items-center gap-2.5 font-semibold"><img src="/icon.svg" alt="" className="size-9" />Back to prices</Link>
+    <h1 className="display mb-6 text-4xl sm:text-5xl">{title}</h1>{children}
+  </SplitScreen>
 );
 const PhoneField = ({ value, onChange }: { value: string; onChange: (v: string) => void }) => (
   <Field label="Mobile number"><Input type="tel" inputMode="tel" autoComplete="username" placeholder="10 digits" required value={value} onChange={(e) => onChange(e.target.value)} /></Field>
@@ -27,7 +28,7 @@ export function Login({ shop }: { shop: Shop }) {
         <Field label="Password"><Input type="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} /></Field>
         <Button type="submit" className="w-full" busy={login.isPending}>Sign in</Button>
       </Form>
-      <p className="mt-5">New here? <Link to="/register" state={state} className="font-semibold text-petrol underline">Create an account</Link></p>
+      <p className="mt-5">New here? <Link to="/register" state={state} className="font-semibold text-cobalt underline">Create an account</Link></p>
       <p className="mt-1 text-sm text-ink-2">Forgot your password? Ask at the counter or call {shop.bunk.phone} for a temporary one.</p>
     </Shell>
   );
@@ -49,7 +50,7 @@ export function Register({ shop }: { shop: Shop }) {
         <Button type="submit" className="w-full" busy={register.isPending}>Create account</Button>
         <p className="text-sm text-ink-2">{shop.bunk.name} uses your number and vehicle details to prepare your orders.</p>
       </Form>
-      <p className="mt-5">Already have an account? <Link to="/login" state={state} className="font-semibold text-petrol underline">Sign in</Link></p>
+      <p className="mt-5">Already have an account? <Link to="/login" state={state} className="font-semibold text-cobalt underline">Sign in</Link></p>
     </Shell>
   );
 }
@@ -71,13 +72,13 @@ export function PasswordForm({ onDone }: { onDone?: () => void }) {
 export function ChangePassword({ forced }: { forced?: boolean }) {
   const logout = useAction(() => api.post('/auth/logout'));
   return (
-    <main className="mx-auto max-w-md px-4 py-10 sm:py-20">
-      <div className="card p-5 sm:p-7">
-        <h1 className="mb-1 text-2xl font-bold">Choose your own password</h1>
+    <SplitScreen>
+      <div>
+        <h1 className="display mb-3 text-4xl sm:text-5xl">Choose your own password</h1>
         {forced && <p className="mb-5 text-ink-2">You signed in with a temporary password. Enter it once more, then set one only you know.</p>}
         <PasswordForm />
       </div>
       <Button variant="ghost" className="mt-3" onClick={() => logout.mutate()}>Sign out</Button>
-    </main>
+    </SplitScreen>
   );
 }

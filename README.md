@@ -1,4 +1,8 @@
+![A car filling up at a petrol bunk, with the words Order ahead, pull in, fill, go](docs/landing.png)
+
 # Petrol bunk
+
+[![Licence: MIT](https://img.shields.io/badge/licence-MIT-2f63ff)](LICENSE) [![Contributions welcome](https://img.shields.io/badge/contributions-welcome-111111)](CONTRIBUTING.md)
 
 Software to run one petrol bunk from its own server. Customers pre-order fuel from their phones. Staff bill, run shifts and count cash. The owner sees stock, credit and profit. All the data stays on your machine.
 
@@ -167,3 +171,11 @@ npm run build
 The server is Node.js, Express and SQLite, in `backend/`. The web app is React, TypeScript and Tailwind, in `src/`. Money is stored as whole paise and fuel as whole millilitres, so totals are exact. To change the database, add a migration to the end of `backend/src/schema.js`.
 
 `docs/archive` holds the documents of the earlier multi-station college project. They do not describe this software.
+
+## Contributing
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md) to get started, and [SECURITY.md](SECURITY.md) to report a security problem. Changes are listed in [CHANGELOG.md](CHANGELOG.md).
+
+## Licence
+
+[MIT](LICENSE). The fonts (Anton, Archivo and JetBrains Mono) are under the SIL Open Font License, and the interface icons are from Lucide under the ISC licence. All other drawings were made for this project.
