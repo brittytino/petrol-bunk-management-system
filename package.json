@@ -1,6 +1,6 @@
 {
   "name": "petrol-bunk",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "private": true,
   "description": "Self-hosted pre-orders, shifts, stock, credit and reports for one petrol bunk",
   "license": "MIT",
@@ -12,6 +12,8 @@
     "setup": "npm ci && npm --prefix backend ci && npm run build",
     "dev": "concurrently -k -n api,web -c blue,green \"npm --prefix backend run dev\" \"vite\"",
     "build": "tsc --noEmit && vite build",
+    "dev:landing": "vite --config landing/vite.config.ts",
+    "build:landing": "tsc --noEmit && vite build --config landing/vite.config.ts",
     "start": "npm --prefix backend start",
     "test": "npm --prefix backend test",
     "lint": "eslint .",
@@ -21,7 +23,9 @@
     "reset-password": "npm --prefix backend run reset-password --"
   },
   "dependencies": {
-    "@fontsource-variable/anek-latin": "^5.3.1",
+    "@fontsource-variable/archivo": "^5.3.1",
+    "@fontsource/anton": "^5.3.1",
+    "@fontsource/jetbrains-mono": "^5.3.1",
     "@tanstack/react-query": "^5.108.9",
     "clsx": "^2.1.1",
     "lucide-react": "^1.96.0",

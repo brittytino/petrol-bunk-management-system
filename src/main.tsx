@@ -13,7 +13,7 @@ createRoot(document.getElementById('root')!).render(
       <BrowserRouter>
         <App />
       </BrowserRouter>
-      <Toaster position="top-center" toastOptions={{ style: { background: '#14211f', color: '#fff', maxWidth: 420 } }} />
+      <Toaster position="top-center" toastOptions={{ style: { background: '#111111', color: '#fff', maxWidth: 420 } }} />
     </QueryClientProvider>
   </StrictMode>,
 );

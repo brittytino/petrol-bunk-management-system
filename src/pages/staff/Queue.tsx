@@ -47,7 +47,7 @@ export function Queue({ shop, user }: { shop: Shop; user: User }) {
             { title: 'Waiting for your answer', list: orders.filter((o) => o.status === 'pending') },
             { title: 'Coming up', list: orders.filter((o) => o.status === 'accepted') },
           ].filter((s) => s.list.length);
-          if (!sections.length) return <div className="card"><Empty title="No open pre-orders">New ones appear here on their own, with a sound.</Empty></div>;
+          if (!sections.length) return <div className="card"><Empty art="queue" title="No open pre-orders">New ones appear here on their own, with a sound.</Empty></div>;
           return <div className="space-y-6">{sections.map((s) => <section key={s.title}><h2 className="mb-2 text-lg font-semibold">{s.title} ({s.list.length})</h2><ul className="grid items-start gap-3 md:grid-cols-2">{s.list.map(card)}</ul></section>)}</div>;
         }}
       </Load>
@@ -151,7 +151,7 @@ export function OrderHistory() {
             <tbody>{rows.map((o) => (
               <tr key={o.id}><td className="num">#{o.id}</td><td className="whitespace-nowrap">{relativeDay(dayKey(o.slotStart))}<br /><span className="text-ink-2">{timeRange(o.slotStart, o.slotEnd)}</span></td><td className="num font-semibold whitespace-nowrap">{reg(o.vehicleReg)}</td><td>{o.customerName}<br /><span className="num whitespace-nowrap text-ink-2">{phone(o.customerPhone)}</span></td><td className="whitespace-nowrap">{qty(o.filledQty ?? o.qty, o.unit)} {o.fuelName}</td><td className="r">{money(o.billedAmount ?? o.amount)}</td><td><StatusBadge status={o.status} />{o.reason && <p className="mt-1 max-w-48 text-sm text-ink-2">{o.reason}</p>}</td></tr>
             ))}</tbody></table>
-        ) : <Empty title="No pre-orders match" />}{total > rows.length && <p className="border-t border-line p-3 text-ink-2">Showing the latest {rows.length} of {total}. Narrow the dates to see the rest.</p>}</Card>
+        ) : <Empty art="queue" title="No pre-orders match" />}{total > rows.length && <p className="border-t border-line p-3 text-ink-2">Showing the latest {rows.length} of {total}. Narrow the dates to see the rest.</p>}</Card>
       )}</Load>
     </>
   );

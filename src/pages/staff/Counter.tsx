@@ -51,7 +51,7 @@ export function CounterPage({ shop }: { shop: Shop }) {
       <PageHeader title="New bill" note="For credit sales, products, and anyone who wants a bill. Other pump sales are picked up from the meters when the shift closes." />
       {saved && <div className="mb-4"><Notice tone="good" action={<ButtonLink to={`/staff/bills/${saved.id}`} variant="secondary" size="sm">View and print</ButtonLink>}>Bill {saved.billNo} saved for {money(saved.total)}.</Notice></div>}
       <Load query={{ data: ready ? counter.data : undefined, error: counter.error, refetch: counter.refetch }}>{() => (!shift ? (
-        <div className="card"><Empty title="No shift is open"><p className="mb-4">Bills belong to a shift, so the cash can be counted against them.</p><ButtonLink to="/staff/shift">Open a shift</ButtonLink></Empty></div>
+        <div className="card"><Empty art="shift" title="No shift is open"><p className="mb-4">Bills belong to a shift, so the cash can be counted against them.</p><ButtonLink to="/staff/shift">Open a shift</ButtonLink></Empty></div>
       ) : (
         <form className="grid items-start gap-4 lg:grid-cols-[1.4fr_1fr]" onSubmit={(e) => { e.preventDefault(); save.mutate(); }}>
           <div className="space-y-4">
@@ -90,7 +90,7 @@ export function CounterPage({ shop }: { shop: Shop }) {
             {payMode !== 'credit' && <Field label="Customer name" optional><Input maxLength={80} value={customer.customerName} onChange={(e) => setCustomer({ ...customer, customerName: e.target.value })} /></Field>}
             {payMode === 'upi' && shop.bunk.upiId && total > 0 && <UpiQr upiId={shop.bunk.upiId} payee={shop.bunk.name} amount={total} note="Fuel bill" />}
             <Button type="submit" size="lg" className="w-full" disabled={total <= 0} busy={save.isPending}>Save bill{total > 0 && ` for ${money(total)}`}</Button>
-            <Link to="/staff/shift" className="block text-center font-medium text-petrol hover:underline">See this shift</Link>
+            <Link to="/staff/shift" className="block text-center font-medium text-cobalt hover:underline">See this shift</Link>
           </div></Card>
         </form>
       ))}</Load>

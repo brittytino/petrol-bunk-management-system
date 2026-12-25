@@ -8,12 +8,12 @@ import { Badge, Button, Card, Confirm, DateRange, Empty, Field, Input, Load, Pag
 import { Bill } from '@/ui/Bill';
 
 export function BillTable({ rows }: { rows: SaleRow[] }) {
-  if (!rows.length) return <Empty title="No bills here" />;
+  if (!rows.length) return <Empty art="receipt" title="No bills here" />;
   return (
     <table className="table"><thead><tr><th>Bill</th><th>Items</th><th>Vehicle</th><th>Paid by</th><th className="r">Total</th></tr></thead>
       <tbody>{rows.map((s) => (
         <tr key={s.id} className={cx(s.voidedAt && 'text-ink-3')}>
-          <td className="whitespace-nowrap"><Link to={`/staff/bills/${s.id}`} className="num font-semibold text-petrol underline">{s.billNo}</Link><br /><span className="text-sm text-ink-2">{dateTime(s.createdAt)}</span></td>
+          <td className="whitespace-nowrap"><Link to={`/staff/bills/${s.id}`} className="num font-semibold text-cobalt underline">{s.billNo}</Link><br /><span className="text-sm text-ink-2">{dateTime(s.createdAt)}</span></td>
           <td className="min-w-40">{s.summary}</td><td className="num whitespace-nowrap">{reg(s.vehicleReg)}</td>
           <td>{payModeLabel[s.payMode]}{s.creditAccountName && <span className="block text-sm text-ink-2">{s.creditAccountName}</span>}</td>
           <td className="r">{s.voidedAt ? <><span className="line-through">{money(s.total)}</span><br /><Badge tone="bad">Cancelled</Badge></> : money(s.total)}</td>

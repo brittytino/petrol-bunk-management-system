@@ -21,6 +21,7 @@ jobs:
       - run: npm --prefix backend ci
       - run: npm run lint
       - run: npm run build
+      - run: npm run build:landing
       - run: npm test
       - run: npm run demo -- --seed-only
       - run: docker build .

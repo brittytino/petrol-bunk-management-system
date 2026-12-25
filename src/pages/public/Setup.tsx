@@ -1,6 +1,7 @@
 import { Plus, Trash2 } from 'lucide-react';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { SplitScreen } from '@/art/SplitScreen';
 import { api, useAction } from '@/lib/api';
 import type { Unit } from '@/lib/types';
 import { FUEL_COLORS } from '@/lib/fuelColors';
@@ -21,11 +22,11 @@ export default function Setup() {
   const steps = ['Owner', 'Bunk', 'Fuels'];
 
   return (
-    <main className="mx-auto max-w-2xl px-4 py-10">
+    <SplitScreen wide>
       <img src="/icon.svg" alt="" className="mb-4 size-12" />
-      <h1 className="text-3xl font-bold">Set up your bunk</h1>
+      <h1 className="display text-4xl sm:text-5xl">Set up your bunk</h1>
       <p className="mt-1 mb-6 text-ink-2">Step {step} of 3: {steps[step - 1]}</p>
-      <div className="card p-5 sm:p-7">
+      <div>
         {step === 1 && (
           <Form onSubmit={() => setStep(2)}>
             <Field label="Setup code" hint="Printed in the server log when it starts. With Docker, run: docker compose logs bunk"><Input required value={code} onChange={(e) => setCode(e.target.value)} autoComplete="off" autoCapitalize="characters" /></Field>
@@ -80,6 +81,6 @@ export default function Setup() {
           </Form>
         )}
       </div>
-    </main>
+    </SplitScreen>
   );
 }

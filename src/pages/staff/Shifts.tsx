@@ -111,7 +111,7 @@ export function CloseShift({ user }: { user: User }) {
   const { id } = useParams();
   const query = useApi<Shift>(`/shifts/${id}`);
   return <div className="mx-auto max-w-2xl"><Load query={query}>{(shift) => (shift.status === 'closed'
-    ? <div className="card"><Empty title="This shift is closed"><ButtonLink to={`/staff/shifts/${id}`} className="mt-3">See the summary</ButtonLink></Empty></div>
+    ? <div className="card"><Empty art="shift" title="This shift is closed"><ButtonLink to={`/staff/shifts/${id}`} className="mt-3">See the summary</ButtonLink></Empty></div>
     : <CloseForm shift={shift} user={user} />)}</Load></div>;
 }
 
@@ -195,8 +195,8 @@ export function Shifts() {
       <DateRange {...range} onChange={(from, to) => setRange({ from, to })} />
       <Load query={query}>{(rows) => <Card flush>{rows.length ? (
         <table className="table"><thead><tr><th>Date</th><th>Attendant</th><th>Nozzles</th><th className="r">Fuel</th><th className="r">Expected cash</th><th className="r">Counted</th><th>Result</th></tr></thead>
-          <tbody>{rows.map((s) => <tr key={s.id}><td className="whitespace-nowrap">{day(s.businessDate, { day: 'numeric', month: 'short' })}</td><td><Link to={`/staff/shifts/${s.id}`} className="font-semibold text-petrol underline">{s.userName}</Link></td><td className="min-w-32">{s.nozzleNames ?? 'Products only'}</td><td className="r">{money(s.fuelValue)}</td><td className="r">{money(s.expectedCash)}</td><td className="r">{money(s.cashCounted)}</td><td>{s.status === 'open' ? <Badge tone="signal">Open</Badge> : <Difference paise={s.difference} />}</td></tr>)}</tbody></table>
-      ) : <Empty title="No shifts in these dates" />}</Card>}</Load>
+          <tbody>{rows.map((s) => <tr key={s.id}><td className="whitespace-nowrap">{day(s.businessDate, { day: 'numeric', month: 'short' })}</td><td><Link to={`/staff/shifts/${s.id}`} className="font-semibold text-cobalt underline">{s.userName}</Link></td><td className="min-w-32">{s.nozzleNames ?? 'Products only'}</td><td className="r">{money(s.fuelValue)}</td><td className="r">{money(s.expectedCash)}</td><td className="r">{money(s.cashCounted)}</td><td>{s.status === 'open' ? <Badge tone="signal">Open</Badge> : <Difference paise={s.difference} />}</td></tr>)}</tbody></table>
+      ) : <Empty art="shift" title="No shifts in these dates" />}</Card>}</Load>
       {opening && <Dialog title="Open a shift" onClose={() => setOpening(false)}><OpenShiftForm forOthers onDone={() => setOpening(false)} /></Dialog>}
     </>
   );

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { day, money, moneyShort } from '@/lib/format';
 import type { DaySummary } from '@/lib/types';
 
-const OTHER = '#8a9794';
+const OTHER = '#9a9aa0';
 
 function niceMax(value: number) {
   if (value <= 0) return 100_000;
@@ -21,7 +21,7 @@ export function SalesChart({ days, fuels }: { days: DaySummary[]; fuels: { id: n
   const shown = active === null ? null : days[active];
 
   return (
-    <div>
+    <div className="overflow-x-clip">
       <ul className="mb-3 flex flex-wrap gap-x-4 gap-y-1 text-sm text-ink-2">
         {series.map((s) => <li key={s.key} className="flex items-center gap-1.5"><span className="size-3 rounded-[3px]" style={{ background: s.color }} aria-hidden />{s.name}</li>)}
       </ul>
