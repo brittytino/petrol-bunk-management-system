@@ -1,285 +1,169 @@
-# 🚗 On-Road Fuel Pre-Ordering System
+# Petrol bunk
 
-A complete, production-ready fuel pre-ordering platform that allows travelers to pre-order fuel in advance, eliminating long queues and ensuring fuel availability during long-distance travel.
+Software to run one petrol bunk from its own server. Customers pre-order fuel from their phones. Staff bill, run shifts and count cash. The owner sees stock, credit and profit. All the data stays on your machine.
 
-![License](https://img.shields.io/badge/license-MIT-blue.svg)
-![React](https://img.shields.io/badge/React-18.3-blue.svg)
-![Node](https://img.shields.io/badge/Node-18+-green.svg)
-![MongoDB](https://img.shields.io/badge/MongoDB-6.0-green.svg)
-![TypeScript](https://img.shields.io/badge/TypeScript-5.5-blue.svg)
+![The Today screen: sales, tank levels and who is on duty](docs/today.png)
 
-## ✨ Features
+| Pre-order, on the customer's phone | Queue, on the attendant's phone |
+| --- | --- |
+| ![Pre-order page](docs/customer.png) | ![Staff queue](docs/queue.png) |
 
-### 🎯 For Users
-- 📝 User registration and secure authentication
-- 🚙 Multi-vehicle management
-- 🗺️ Browse nearby fuel stations with distance calculation
-- ⛽ Pre-order fuel with quantity and urgency selection
-- 📊 Real-time order tracking
-- 💳 Multiple payment methods (UPI, Card, Cash, Wallet)
-- 📜 Order history and re-ordering
-- ⭐ Rate and review stations
-- ❤️ Favorite stations
-- 📱 WhatsApp notifications
+## What it does
 
-### 🏭 For Fuel Stations
-- 📊 Real-time order dashboard
-- 📦 Inventory management (Petrol, Diesel, CNG)
-- ✅ Order approval/rejection workflow
-- 💰 Revenue analytics
-- ⭐ Customer feedback viewing
+**Customers** save their vehicles, pick a time slot, and get a 4-digit pickup code. They pay at the pump, see their bills, and rate the visit. Regulars with a khata account can order on credit and read their statement.
 
-### 👨‍💼 For Administrators
-- 📈 Complete system overview
-- 👥 User management
-- 🏪 Station management
-- 📊 System analytics and reports
-- 📉 Performance metrics
+**Attendants** open a shift with their nozzles and float, fill pre-orders by code, make bills, show a UPI QR code for the exact amount, and close the shift with meter readings and a cash count. The software works out how much cash should be there.
 
-## 🛠️ Technology Stack
+**Managers** get:
 
-### Frontend
-- **React 18** with TypeScript
-- **Vite** - Lightning fast build tool
-- **Tailwind CSS** + Shadcn/UI - Modern, elegant UI
-- **React Router v6** - Client-side routing
-- **Axios** - HTTP client
-- **Chart.js** - Data visualization
-- **React Hot Toast** - Notifications
+- a day sheet, sales, stock register, GST and staff reports, to print or download as CSV
+- tank levels, tanker deliveries and dip readings, with variation tracked
+- khata accounts with credit limits, payments and statements
+- the cash book: handovers, floats, expenses and bank deposits
+- products such as oils and coolant, with stock
+- price changes that split running shifts at the meter reading, so each litre is billed at the right price
 
-### Backend
-- **Node.js** + **Express.js**
-- **MongoDB** - Database
-- **JWT** - Authentication
-- **bcrypt** - Password hashing
-- **Helmet** - Security
-- **Rate Limiting** - API protection
+**Owners** also set up pumps, tanks, staff and rules, download backups, and read a log of who changed what.
 
-## 🚀 Quick Start
+## Try it
 
-### Prerequisites
-- Node.js 18+ 
-- MongoDB 6.0+
-- npm or yarn
+You need [Node.js](https://nodejs.org) 22.12 or newer.
 
-### Installation
-
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/brittytino/fuel-preordering-platform.git
-   cd On-road-Fuel
-   ```
-
-2. **Setup Backend**
-   ```bash
-   cd backend
-   npm install
-   
-   # Start MongoDB
-   sudo systemctl start mongod
-   
-   # Seed database
-   npm run seed
-   
-   # Start server
-   npm run dev
-   ```
-
-3. **Setup Frontend** (in new terminal)
-   ```bash
-   cd On-road-Fuel
-   npm install
-   npm run dev
-   ```
-
-4. **Access Application**
-   ```
-   Frontend: http://localhost:3000
-   Backend:  http://localhost:5000
-   ```
-
-### 🔐 Default Credentials
-
-| Role | Username | Password |
-|------|----------|----------|
-| Admin | `admin` | `admin123` |
-| User | `user` | `user123` |
-| Station | `station1` | `station123` |
-
-## 📖 Documentation
-
-- **[Complete Setup Guide](SETUP_GUIDE.md)** - Detailed installation and configuration
-- **[Backend API Documentation](backend/README.md)** - API endpoints and usage
-- **[Project Documentation](PROJECT_DOCUMENTATION.txt)** - Full system documentation
-
-## 🎨 Screenshots
-
-### User Dashboard
-Clean, modern interface for browsing stations and creating orders.
-
-### Station Management
-Real-time order management and inventory tracking.
-
-### Admin Analytics
-Comprehensive analytics and system monitoring.
-
-## 🗂️ Project Structure
-
-```
-On-road-Fuel/
-├── backend/              # Backend API
-│   ├── config/          # Database configuration
-│   ├── models/          # MongoDB models
-│   ├── routes/          # API routes
-│   ├── middleware/      # Auth & error handling
-│   └── server.js        # Main server file
-├── src/                 # Frontend source
-│   ├── components/      # React components
-│   ├── contexts/        # State management
-│   ├── pages/           # Page components
-│   └── App.tsx          # Main app
-├── public/              # Static assets
-└── package.json         # Dependencies
-```
-
-## 🧪 Testing
-
-### Test User Flow
-1. Login as user (`user` / `user123`)
-2. Browse fuel stations
-3. Create a fuel request
-4. Track order status
-
-### Test Station Flow
-1. Login as station (`station1` / `station123`)
-2. View pending orders
-3. Approve/reject orders
-4. Update inventory
-
-### Test Admin Flow
-1. Login as admin (`admin` / `admin123`)
-2. View system overview
-3. Manage users and stations
-4. View analytics
-
-## 🔧 Configuration
-
-### Frontend Environment Variables
-```env
-VITE_API_URL=http://localhost:5000/api
-VITE_WHATSAPP_PHONE=919786350537
-```
-
-### Backend Environment Variables
-```env
-PORT=5000
-MONGODB_URI=mongodb://localhost:27017/fuel-delivery
-JWT_SECRET=your-secret-key
-JWT_EXPIRE=7d
-CORS_ORIGIN=http://localhost:3000
-```
-
-## 📊 API Endpoints
-
-### Authentication
-- `POST /api/auth/register` - Register user
-- `POST /api/auth/login` - Login
-- `GET /api/auth/me` - Get current user
-
-### Stations
-- `GET /api/stations` - Get all stations
-- `GET /api/stations/:id` - Get station details
-- `PUT /api/stations/:id/inventory` - Update inventory
-
-### Requests
-- `POST /api/requests` - Create fuel request
-- `GET /api/requests` - Get user requests
-- `PUT /api/requests/:id/status` - Update status
-
-[See full API documentation](backend/README.md)
-
-## 🐛 Troubleshooting
-
-### MongoDB Connection Error
 ```bash
-# Start MongoDB
-sudo systemctl start mongod
-sudo systemctl status mongod
+npm run setup
+npm run demo
 ```
 
-### Port Already in Use
+Open http://localhost:5000. The demo has two weeks of made-up trade in its own database, and prints its sign-ins when it starts.
+
+## Install at the bunk
+
+Any always-on computer works. A small PC with 2 GB of memory is enough.
+
+### With Docker
+
 ```bash
-# Kill process on port
-lsof -i :5000
-kill -9 PID
+git clone https://github.com/brittytino/fuel-preordering-platform.git bunk
+cd bunk
+docker compose up -d --build
+docker compose logs bunk
 ```
 
-### Empty Database
+The log shows a **setup code**. Open `http://<server address>:5000`, enter the code, and follow the three steps: your sign-in, the bunk, and the fuels.
+
+### Without Docker
+
+On Debian or Ubuntu, with Node.js 22.12 or newer and git installed:
+
 ```bash
-cd backend
-npm run seed
+sudo useradd --system --home /opt/bunk --shell /usr/sbin/nologin bunk
+sudo git clone https://github.com/brittytino/fuel-preordering-platform.git /opt/bunk
+cd /opt/bunk
+sudo npm run setup
+sudo install -d -o bunk -g bunk data
+sudo cp deploy/bunk.service /etc/systemd/system/
+sudo systemctl enable --now bunk
+sudo journalctl -u bunk | grep "setup code"
 ```
 
-[See complete troubleshooting guide](SETUP_GUIDE.md#-common-issues--solutions)
+### Let customers reach it from outside
 
-## 🚀 Deployment
+Staff can use the bunk's Wi-Fi. For customers, the server needs a domain name and HTTPS. **Do not open it to the internet over plain HTTP**, because passwords would travel unprotected.
 
-### Frontend
-- Vercel (Recommended)
-- Netlify
-- GitHub Pages
+With Docker, point your domain at the server, open ports 80 and 443, and put this in `.env`:
 
-### Backend
-- Heroku
-- AWS EC2
-- DigitalOcean
+```
+DOMAIN=bunk.example.com
+TRUST_PROXY=1
+```
 
-### Database
-- MongoDB Atlas (Cloud)
-- Self-hosted MongoDB
+Then run `docker compose --profile https up -d --build`. Certificates are fetched and renewed for you. Also block port 5000 at your router or firewall.
 
-## 🎯 Roadmap
+With your own reverse proxy, set `TRUST_PROXY=1`, pass the original `Host` header through, and turn off response buffering for `/api/events`.
 
-- [ ] Mobile app (React Native)
-- [ ] Real-time GPS tracking
-- [ ] Payment gateway integration (Razorpay/Stripe)
-- [ ] Push notifications
-- [ ] Advanced analytics
-- [ ] AI-based route optimization
-- [ ] Electric vehicle charging support
+## First day
 
-## 🤝 Contributing
+1. **Pumps and tanks:** set each nozzle's meter to what the dispenser shows, and check the tank levels.
+2. **Prices:** enter your commission per litre, so profit estimates work.
+3. **People:** add staff. Each gets a temporary password to change at first sign-in.
+4. **Khata** and **Products:** add credit customers with what they already owe, and what you sell besides fuel.
+5. **Settings:** set pickup slots and pre-order limits.
 
-Contributions are welcome! Please feel free to submit a Pull Request.
+## Every day
 
-1. Fork the project
-2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
+1. An attendant opens a shift, checking the meters against the dispenser.
+2. They fill pre-orders from the queue, and bill credit sales, products and anyone who wants a bill. Other cash sales need no bill, because the meters count them.
+3. At the end they enter closing readings, the UPI and card totals, and the cash count. The screen shows any shortage before they confirm.
+4. The manager takes a dip between shifts, records deliveries and deposits, and prints the day sheet.
 
-## 📝 License
+Fuel stock drops when a shift closes. A bill can be cancelled only while its shift is open.
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+## Backups
 
-## 👨‍💻 Author
+A backup is made every day, and the last 14 are kept. They are on the same machine, so **download one each week** from *Backups and log*, or (without Docker) set `BACKUP_DIR` in `.env` to another disk.
 
-**Britty Tino**
-- GitHub: [@brittytino](https://github.com/brittytino)
+To restore, stop the server first. The current data is kept as a `before-restore` file.
 
-## 🙏 Acknowledgments
+```bash
+# Docker: put the file in this folder first
+docker compose stop bunk
+docker compose run --rm -v "$PWD:/restore:ro" bunk node scripts/restore.js /restore/bunk-20260101-020000.db
+docker compose start bunk
 
-- React Team for the amazing framework
-- Shadcn for the beautiful UI components
-- MongoDB for the flexible database
-- All contributors and users
+# Without Docker
+sudo systemctl stop bunk
+cd /opt/bunk && sudo -u bunk node backend/scripts/restore.js bunk-20260101-020000.db
+sudo systemctl start bunk
+```
 
-## 📞 Support
+## Update
 
-For support, email support@fueldelivery.com or create an issue on GitHub.
+Download a backup, then:
 
----
+```bash
+git pull && docker compose up -d --build                                  # Docker
+sudo git pull && sudo npm run setup && sudo systemctl restart bunk        # without Docker
+```
 
-**Made with ❤️ for travelers everywhere**
+## Forgotten passwords
 
-⭐ Star this repo if you find it helpful!
+A manager or the owner can reset one under *People*. If the owner is locked out, run this on the server with the owner's mobile number:
+
+```bash
+docker compose exec bunk node scripts/reset-password.js 9876543210        # Docker
+sudo -u bunk node backend/scripts/reset-password.js 9876543210            # without Docker
+```
+
+## Settings file
+
+Everything in [`.env.example`](.env.example) is optional. Copy it to `.env` to change the port, time zone, backup location or proxy setting.
+
+**SMS or WhatsApp messages.** In-app messages work without any setup. To send them out as well, set `NOTIFY_WEBHOOK_URL` to your gateway or a small relay. Each message is a JSON POST:
+
+```json
+{ "to": { "name": "Asha", "phone": "+919876543210" }, "title": "Pre-order confirmed", "message": "…", "bunk": "My Bunk", "sentAt": "2026-01-01T04:30:00.000Z" }
+```
+
+With `NOTIFY_WEBHOOK_SECRET` set, `X-Signature` carries the hex HMAC-SHA256 of the body.
+
+## Limits
+
+- One bunk per install.
+- Customers pay at the pump. There is no online payment, which would need a payment gateway account.
+- UPI payments are not confirmed automatically. Check the UPI app before the vehicle leaves.
+- Meter readings are typed in. It does not connect to dispensers or tank gauges.
+- Profit is an estimate from your commission and margins. It is not a set of accounts.
+
+## For developers
+
+```bash
+npm ci && npm --prefix backend ci
+npm run dev      # web on :3000, API on :5000
+npm test
+npm run lint
+npm run build
+```
+
+The server is Node.js, Express and SQLite, in `backend/`. The web app is React, TypeScript and Tailwind, in `src/`. Money is stored as whole paise and fuel as whole millilitres, so totals are exact. To change the database, add a migration to the end of `backend/src/schema.js`.
+
+`docs/archive` holds the documents of the earlier multi-station college project. They do not describe this software.
