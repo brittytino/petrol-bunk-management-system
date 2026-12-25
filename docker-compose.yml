@@ -1,0 +1,34 @@
+services:
+  bunk:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "${PORT:-5000}:5000"
+    environment:
+      TZ: ${TZ:-Asia/Kolkata}
+      BACKUP_KEEP: ${BACKUP_KEEP:-14}
+      TRUST_PROXY: ${TRUST_PROXY:-}
+      SETUP_CODE: ${SETUP_CODE:-}
+      NOTIFY_WEBHOOK_URL: ${NOTIFY_WEBHOOK_URL:-}
+      NOTIFY_WEBHOOK_SECRET: ${NOTIFY_WEBHOOK_SECRET:-}
+    volumes:
+      - bunk-data:/data
+
+  # HTTPS with a certificate that renews itself. Set DOMAIN and TRUST_PROXY=1 in
+  # .env, then: docker compose --profile https up -d --build
+  caddy:
+    image: caddy:2
+    profiles: [https]
+    restart: unless-stopped
+    command: caddy reverse-proxy --from ${DOMAIN:-localhost} --to bunk:5000
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - caddy-data:/data
+    depends_on:
+      - bunk
+
+volumes:
+  bunk-data:
+  caddy-data:

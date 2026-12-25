@@ -1,0 +1,12 @@
+.git
+.github
+node_modules
+backend/node_modules
+backend/test
+data
+dist
+docs
+.env
+.env.*
+*.db*
+*.log
