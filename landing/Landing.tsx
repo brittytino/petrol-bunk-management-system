@@ -6,7 +6,7 @@ import customer from '../docs/customer.png';
 import queue from '../docs/queue.png';
 import today from '../docs/today.png';
 
-const REPO = 'https://github.com/brittytino/fuel-preordering-platform';
+const REPO = 'https://github.com/brittytino/petrol-bunk-management-system';
 
 const cards: HeroCard[] = [
   { icon: Timer, title: 'Orders\nbefore arrival', body: 'Customers pick a time slot on their phone and show a 4-digit code at the pump.' },

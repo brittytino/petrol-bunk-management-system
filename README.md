@@ -47,7 +47,7 @@ Any always-on computer works. A small PC with 2 GB of memory is enough.
 ### With Docker
 
 ```bash
-git clone https://github.com/brittytino/fuel-preordering-platform.git bunk
+git clone https://github.com/brittytino/petrol-bunk-management-system.git bunk
 cd bunk
 docker compose up -d --build
 docker compose logs bunk
@@ -61,7 +61,7 @@ On Debian or Ubuntu, with Node.js 22.12 or newer and git installed:
 
 ```bash
 sudo useradd --system --home /opt/bunk --shell /usr/sbin/nologin bunk
-sudo git clone https://github.com/brittytino/fuel-preordering-platform.git /opt/bunk
+sudo git clone https://github.com/brittytino/petrol-bunk-management-system.git /opt/bunk
 cd /opt/bunk
 sudo npm run setup
 sudo install -d -o bunk -g bunk data

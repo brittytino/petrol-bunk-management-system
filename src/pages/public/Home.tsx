@@ -121,7 +121,7 @@ export function Home({ shop, user }: { shop: Shop; user: User | null }) {
         </div>
         <svg viewBox="0 0 1200 190" className="mt-6 block w-full" aria-hidden="true"><path d="M0 178H1200" stroke="#fff" strokeWidth="2" /><g transform="translate(760 178) scale(.5)"><Car /></g></svg>
         <div className="mx-auto flex max-w-6xl flex-wrap justify-between gap-x-6 gap-y-2 px-5 py-6 text-sm text-white/70 md:px-8">
-          <p>{bunk.name}, {bunk.city}</p><a href="https://github.com/brittytino/fuel-preordering-platform" className="hover:text-white">Open source software for petrol bunks</a>
+          <p>{bunk.name}, {bunk.city}</p><a href="https://github.com/brittytino/petrol-bunk-management-system" className="hover:text-white">Open source software for petrol bunks</a>
         </div>
       </footer>
     </div>
