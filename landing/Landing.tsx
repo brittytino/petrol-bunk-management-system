@@ -82,7 +82,7 @@ export function Landing() {
       <footer className="overflow-hidden bg-ink text-white">
         <div className="mx-auto max-w-6xl px-5 pt-20 md:px-8"><p className="display text-6xl md:text-9xl">Free. Open.<br />Yours.</p><a href={REPO} className={buttonClass('primary', 'lg', 'mt-8')}>View on GitHub</a></div>
         <svg viewBox="0 0 1200 190" className="mt-6 block w-full" aria-hidden="true"><path d="M0 178H1200" stroke="#fff" strokeWidth="2" /><g transform="translate(760 178) scale(.5)"><Car /></g></svg>
-        <div className="mx-auto flex max-w-6xl flex-wrap justify-between gap-x-6 gap-y-2 px-5 py-6 text-sm text-white/70 md:px-8"><p>MIT licence</p><a href={`${REPO}/blob/main/CONTRIBUTING.md`} className="hover:text-white">Contribute</a></div>
+        <div className="mx-auto flex max-w-6xl flex-wrap justify-between gap-x-6 gap-y-2 px-5 py-6 text-sm text-white/70 md:px-8"><p>MIT licence. Made by <a href="https://tinobritty.in" className="underline hover:text-white">Tino Britty</a></p><a href={`${REPO}/blob/main/CONTRIBUTING.md`} className="hover:text-white">Contribute</a></div>
       </footer>
     </div>
   );
